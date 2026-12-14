@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""API Прому -> 15 файлів для Автопро у папці site/ + сторінка з посиланнями."""
+"""API Прому -> файли для Автопро у папці site/ + сторінка з посиланнями."""
 import datetime
 import os
 import sys

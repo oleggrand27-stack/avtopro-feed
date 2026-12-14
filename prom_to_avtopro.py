@@ -105,6 +105,16 @@ def used_mark(value):
     return 1  # магазин - авторозбірка, за замовчуванням вживане
 
 
+def make_from_group(group):
+    """Марка авто з назви групи Прому (для товарів без виробника і сумісності)."""
+    g = str(group or "").lower()
+    if any(k in g for k in ("hyundai", "hyndai", "sonata", "accent")):
+        return "Hyundai"
+    if "fabia" in g or "skoda" in g:
+        return "Skoda"
+    return "Renault"
+
+
 def read_prom(path):
     wb = openpyxl.load_workbook(path, read_only=True)
     ws = wb["Export Products Sheet"] if "Export Products Sheet" in wb.sheetnames else wb.worksheets[0]
@@ -154,7 +164,7 @@ def convert(src, dst):
         brand = str(chars.get("Виробник") or get("Виробник") or "").strip()
         marks = str(chars.get("Сумісність з маркою") or chars.get("Совместимость с маркой") or "")
         if brand.lower() in BAD_BRANDS:
-            brand = marks.split("|")[0].strip() or "Renault"
+            brand = marks.split("|")[0].strip() or make_from_group(get("Назва_групи"))
         brand = BRAND_ALIASES.get(brand.lower(), brand)
         if RENAULT_CODE.match(code_key(code)):
             brand = "Renault"

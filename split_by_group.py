@@ -18,6 +18,7 @@ import prom_to_avtopro as conv
 
 # Назва групи в Промі -> назва файлу (= склад на Автопро). Шукаємо за ключовими словами.
 WAREHOUSES = [
+    (("sonata",), "sonata"),
     (("megane",), "megane3"),
     (("stepway",), "sandero_stepway"),
     (("sandero 2", "рестайл"), "sandero2_restyling"),
